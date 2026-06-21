@@ -1,5 +1,5 @@
 # ---- Essenz SecureScan · imagen optimizada -------------------------------
-FROM python:3.12-slim AS base
+FROM python:3.14-slim AS base
 
 # Evita .pyc y fuerza salida sin buffer (logs en tiempo real).
 ENV PYTHONDONTWRITEBYTECODE=1 \
