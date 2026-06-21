@@ -1,0 +1,28 @@
+# ---- Essenz SecureScan · dependencias de producción ----
+# Framework
+Django==5.0.6
+djangorestframework==3.15.1
+
+# Documentación viva (Swagger / OpenAPI)
+drf-spectacular==0.27.2
+
+# Cliente HTTP para consumir la NVD API
+requests==2.32.3
+
+# Configuración por entorno
+django-environ==0.11.2
+
+# Base de datos PostgreSQL
+psycopg[binary]==3.2.1
+
+# Caché / backend de throttling (Redis)
+redis==5.0.7
+
+# Servir estáticos sin servidor web aparte
+whitenoise==6.7.0
+
+# Servidor de aplicaciones para producción
+gunicorn==22.0.0
+
+# CORS (consumo desde otros servicios del ecosistema Essenz)
+django-cors-headers==4.4.0

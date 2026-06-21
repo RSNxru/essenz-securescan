@@ -1,0 +1,54 @@
+# ---- Essenz SecureScan · entorno de desarrollo ----------------------------
+services:
+  web:
+    build: .
+    container_name: essenz_securescan_web
+    # En desarrollo usamos el runserver de Django (autoreload); las migraciones
+    # las aplica el entrypoint.
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app          # hot-reload del código durante el desarrollo
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DATABASE_URL: "postgres://essenz:essenz@db:5432/securescan"
+      REDIS_URL: "redis://redis:6379/0"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/securescan/health/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: essenz_securescan_db
+    environment:
+      POSTGRES_DB: securescan
+      POSTGRES_USER: essenz
+      POSTGRES_PASSWORD: essenz
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U essenz -d securescan"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: essenz_securescan_redis
+    restart: unless-stopped
+
+volumes:
+  pgdata:

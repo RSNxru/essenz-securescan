@@ -1,0 +1,12 @@
+# Normaliza los finales de línea: el repositorio almacena LF.
+* text=auto eol=lf
+
+# Scripts y archivos que se ejecutan en Linux (contenedor) deben ser LF.
+*.sh text eol=lf
+entrypoint.sh text eol=lf
+Dockerfile text eol=lf
+
+# Binarios (por si se añaden en el futuro).
+*.png binary
+*.jpg binary
+*.ico binary

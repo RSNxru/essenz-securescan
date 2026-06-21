@@ -1,0 +1,21 @@
+# ---- Essenz SecureScan · override de PRODUCCIÓN ---------------------------
+# Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Diferencias frente a desarrollo:
+#   * Gunicorn en lugar de runserver (sin autoreload).
+#   * Sin montaje del código como volumen (imagen inmutable).
+#   * DEBUG desactivado → collectstatic y cabeceras de seguridad activas.
+services:
+  web:
+    command: gunicorn config.wsgi:application -c gunicorn.conf.py
+    volumes: []
+    environment:
+      DJANGO_DEBUG: "false"
+    restart: always
+
+  db:
+    restart: always
+
+  redis:
+    restart: always
