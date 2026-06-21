@@ -11,7 +11,7 @@ responses==0.25.3
 
 # Calidad de código
 ruff==0.15.18
-black==24.4.2
+black==26.5.1
 
 # Hooks de pre-commit
 pre-commit==3.7.1
