@@ -1,7 +1,7 @@
 # ---- Essenz SecureScan · dependencias de producción ----
 # Framework
 Django==5.0.6
-djangorestframework==3.15.1
+djangorestframework==3.17.1
 
 # Documentación viva (Swagger / OpenAPI)
 drf-spectacular==0.27.2
