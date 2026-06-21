@@ -7,7 +7,7 @@ pytest-django==4.12.0
 pytest-cov==7.1.0
 
 # Mock de peticiones HTTP a la NVD en los tests
-responses==0.25.3
+responses==0.26.1
 
 # Calidad de código
 ruff==0.15.18
