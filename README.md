@@ -88,8 +88,22 @@ solas en el arranque (vía `entrypoint.sh`).
 `multipart/form-data` con un campo `file` (y `persist` opcional):
 
 ```bash
+# Con el sample de Node incluido en el repo:
 curl -X POST http://localhost:8000/api/securescan/scan/ \
-  -F "file=@samples/python-deps.sample.txt"
+  -F "file=@samples/package.json"
+```
+
+Para probar con **dependencias Python vulnerables**, crea un manifiesto al vuelo
+(no incluimos un `requirements.txt` vulnerable en el repo para que Dependabot no
+intente "arreglarlo"):
+
+```bash
+cat > /tmp/requirements.txt <<'EOF'
+Django==3.2.0
+requests==2.19.1
+Flask==0.12.2
+EOF
+curl -X POST http://localhost:8000/api/securescan/scan/ -F "file=@/tmp/requirements.txt"
 ```
 
 ### Respuesta (ejemplo abreviado)
@@ -124,7 +138,7 @@ curl -X POST http://localhost:8000/api/securescan/scan/ \
 ## Uso desde CLI (sin HTTP)
 
 ```bash
-docker compose exec web python manage.py scan_file samples/python-deps.sample.txt --save
+docker compose exec web python manage.py scan_file samples/package.json --save
 # Útil en pipelines: falla si el riesgo alcanza HIGH o más.
 docker compose exec web python manage.py scan_file samples/package.json --fail-on HIGH
 ```
@@ -179,7 +193,7 @@ Con ello, los endpoints de escaneo e historial exigen la cabecera `X-API-Key`:
 ```bash
 curl -X POST http://localhost:8000/api/securescan/scan/ \
   -H "X-API-Key: clave-servicio-a" \
-  -F "file=@samples/python-deps.sample.txt"
+  -F "file=@samples/package.json"
 ```
 
 En desarrollo (`REQUIRE_API_KEY=false`, por defecto) el acceso es abierto. El

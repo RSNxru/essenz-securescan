@@ -12,8 +12,9 @@ y el versionado [SemVer](https://semver.org/lang/es/).
   `ruff` 0.15.18, `pytest-django` 4.12.0, `pytest-cov` 7.1.0,
   `actions/checkout` v7, `actions/setup-python` v6.
 - Dependabot ignora saltos de major de la imagen base Python (Django 5.0 soporta 3.10–3.12).
-- Fixtures de prueba renombrados (`samples/python-deps.sample.txt`) para que
-  Dependabot no actualice las versiones vulnerables de la demo.
+- Se retira el fixture pip vulnerable del repo (Dependabot escanea cualquier
+  `.txt`); el demo Python se documenta con un heredoc y se conserva
+  `samples/package.json` como sample en disco.
 
 ## [0.1.0] - 2026-06-21
 
