@@ -1,5 +1,10 @@
 # Essenz SecureScan
 
+[![CI](https://github.com/RSNxru/essenz-securescan/actions/workflows/ci.yml/badge.svg)](https://github.com/RSNxru/essenz-securescan/actions/workflows/ci.yml)
+[![Docker](https://github.com/RSNxru/essenz-securescan/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/RSNxru/essenz-securescan/actions/workflows/docker-publish.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Microservicio del **Nivel 2 (Seguridad)** del ecosistema **Essenz** · *Proyecto 4*.
 
 Escáner de dependencias vulnerables: recibe un `requirements.txt` (Python) o un
@@ -190,6 +195,19 @@ El override de producción usa Gunicorn (sin autoreload), desactiva `DEBUG`
 (activando cabeceras de seguridad y `collectstatic`) y reinicia siempre.
 Recuerda definir `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL`,
 `REDIS_URL` y, si procede, `REQUIRE_API_KEY`/`API_KEYS`.
+
+### Imagen publicada (GHCR)
+
+Cada push a `main` (y cada tag `v*`) publica la imagen en GitHub Container
+Registry mediante el workflow `Docker`:
+
+```bash
+docker pull ghcr.io/rsnxru/essenz-securescan:latest
+docker run --rm -p 8000:8000 --env-file .env ghcr.io/rsnxru/essenz-securescan:latest
+```
+
+Etiquetas disponibles: `latest`, el nombre de la rama, `sha-<corto>` y la
+versión semántica del tag (p. ej. `1.2.0`).
 
 ## Notas sobre la NVD API
 
