@@ -6,6 +6,17 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Changed
+- Publicación automática de la imagen en GHCR (workflow `Docker`) y badges en el README.
+- Actualización de dependencias y actions: `djangorestframework` 3.17.1,
+  `ruff` 0.15.18, `pytest-django` 4.12.0, `pytest-cov` 7.1.0,
+  `actions/checkout` v7, `actions/setup-python` v6.
+- Dependabot ignora saltos de major de la imagen base Python (Django 5.0 soporta 3.10–3.12).
+- Fixtures de prueba renombrados (`samples/python-deps.sample.txt`) para que
+  Dependabot no actualice las versiones vulnerables de la demo.
+
+## [0.1.0] - 2026-06-21
+
 ### Added
 - Endpoint `POST /api/securescan/scan/`: sube `requirements.txt` o `package.json`
   y obtén vulnerabilidades (CVEs), severidad y riesgo general.
@@ -27,4 +38,5 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 - Tooling: ruff, black, pytest, pre-commit, Makefile y CI con GitHub Actions.
 - Comunidad: Dependabot, SECURITY.md, CONTRIBUTING.md, plantillas de PR/issue.
 
-[Unreleased]: https://example.com/essenz/securescan
+[Unreleased]: https://github.com/RSNxru/essenz-securescan/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RSNxru/essenz-securescan/releases/tag/v0.1.0

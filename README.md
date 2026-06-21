@@ -89,7 +89,7 @@ solas en el arranque (vía `entrypoint.sh`).
 
 ```bash
 curl -X POST http://localhost:8000/api/securescan/scan/ \
-  -F "file=@samples/requirements.txt"
+  -F "file=@samples/python-deps.sample.txt"
 ```
 
 ### Respuesta (ejemplo abreviado)
@@ -124,7 +124,7 @@ curl -X POST http://localhost:8000/api/securescan/scan/ \
 ## Uso desde CLI (sin HTTP)
 
 ```bash
-docker compose exec web python manage.py scan_file samples/requirements.txt --save
+docker compose exec web python manage.py scan_file samples/python-deps.sample.txt --save
 # Útil en pipelines: falla si el riesgo alcanza HIGH o más.
 docker compose exec web python manage.py scan_file samples/package.json --fail-on HIGH
 ```
@@ -179,7 +179,7 @@ Con ello, los endpoints de escaneo e historial exigen la cabecera `X-API-Key`:
 ```bash
 curl -X POST http://localhost:8000/api/securescan/scan/ \
   -H "X-API-Key: clave-servicio-a" \
-  -F "file=@samples/requirements.txt"
+  -F "file=@samples/python-deps.sample.txt"
 ```
 
 En desarrollo (`REQUIRE_API_KEY=false`, por defecto) el acceso es abierto. El

@@ -40,5 +40,5 @@ format: ## Formatea con black + ruff
 superuser: ## Crea un superusuario para el admin
 	docker compose exec web python manage.py createsuperuser
 
-scan: ## Escanea un manifiesto de ejemplo (FILE=samples/requirements.txt)
-	docker compose exec web python manage.py scan_file $(or $(FILE),samples/requirements.txt)
+scan: ## Escanea un manifiesto de ejemplo (FILE=samples/python-deps.sample.txt)
+	docker compose exec web python manage.py scan_file $(or $(FILE),samples/python-deps.sample.txt)

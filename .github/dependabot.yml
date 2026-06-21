@@ -12,6 +12,11 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # La imagen base Python está atada a las versiones que soporta Django 5.0
+      # (3.10–3.12). Bloqueamos saltos de major (p. ej. 3.14) que romperían el build.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
