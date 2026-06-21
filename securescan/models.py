@@ -41,7 +41,7 @@ class Scan(models.Model):
         return f"Scan #{self.pk} · {self.filename} · {self.overall_risk_level}"
 
     @classmethod
-    def from_result(cls, result: dict) -> "Scan":
+    def from_result(cls, result: dict) -> Scan:
         """Persiste el dict devuelto por `ScanService.scan_file`."""
         summary = result.get("summary", {})
         scan = cls.objects.create(

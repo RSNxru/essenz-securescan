@@ -14,7 +14,13 @@ exclude = ["migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "DJ"]  # errores, pyflakes, isort, pyupgrade, bugbear, django
-ignore = ["E501"]                          # la longitud la gestiona el formateador
+ignore = [
+    "E501",   # la longitud de línea la gestiona el formateador
+    # DJ001: usamos null=True en campos de texto (version / error) de forma
+    # intencionada: NULL distingue "sin versión fijada" / "sin error" y mantiene
+    # la coherencia con el contrato de la API, que devuelve null en esos casos.
+    "DJ001",
+]
 
 [tool.ruff.lint.isort]
 known-first-party = ["securescan", "config"]
