@@ -1,3 +1,5 @@
+<img src=".github/banner.png" alt="Essenz SecureScan: encuentra dependencias con vulnerabilidades conocidas" width="100%">
+
 # Essenz SecureScan
 
 [![CI](https://github.com/RSNxru/essenz-securescan/actions/workflows/ci.yml/badge.svg)](https://github.com/RSNxru/essenz-securescan/actions/workflows/ci.yml)
@@ -235,3 +237,18 @@ versión semántica del tag (p. ej. `1.2.0`).
 ## Licencia
 
 [MIT](LICENSE).
+
+## El ecosistema Essenz
+
+| Repositorio | Qué hace |
+| --- | --- |
+| [essenz-master-orchestrator](https://github.com/RSNxru/essenz-master-orchestrator) | Gateway y Docker Compose que levantan los tres servicios |
+| [essenz-auth](https://github.com/RSNxru/essenz-auth) | Usuarios, roles y tokens JWT |
+| [essenz-notifications](https://github.com/RSNxru/essenz-notifications) | Envío por Email, Telegram, Discord y WhatsApp |
+| [essenz-events](https://github.com/RSNxru/essenz-events) | Registro y procesamiento asíncrono de eventos |
+| **essenz-securescan** (este repositorio) | Escáner de dependencias vulnerables |
+| [essenz-portal](https://github.com/RSNxru/essenz-portal) | Landing y acceso a los proyectos |
+
+---
+
+Hecho por [Jesús Ríos Valdivia](https://github.com/RSNxru). Más proyectos en [nxru.me](https://www.nxru.me).

@@ -6,7 +6,8 @@ por lo que cuidamos especialmente su propia superficie de ataque.
 ## Reportar una vulnerabilidad
 
 Si encuentras una vulnerabilidad **no la publiques en un issue público**.
-Escríbenos de forma privada a `security@essenz.example` con:
+Repórtala de forma privada desde
+[Security → Report a vulnerability](https://github.com/RSNxru/essenz-securescan/security/advisories/new) con:
 
 - Descripción del problema y su impacto.
 - Pasos para reproducirlo.
